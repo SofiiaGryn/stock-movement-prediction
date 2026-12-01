@@ -1,5 +1,5 @@
-# Stock Movement Prediction & Ranking
-A multi-paradigm machine learning project on 10 large tech stocks, comparing regression, survival analysis, and learning-to-rank approaches to predicting and ranking stock behaviour.
+# Stock Movement Prediction
+A multi-paradigm machine learning project on 10 large tech stocks, comparing regression and survival analysis approaches to predicting stock behaviour.
 
 ---
 
@@ -9,8 +9,8 @@ A multi-paradigm machine learning project on 10 large tech stocks, comparing reg
 ├── data/
 │   └── (per-ticker CSVs, downloaded via yfinance)
 ├── libs/
-│   ├── data_config.py     # data loading, feature engineering, survival & ranking label builders
-│   ├── eval.py             # evaluation functions (regression + ranking)
+│   ├── data_config.py     # data loading, feature engineering, survival label builders
+│   ├── eval.py             # evaluation functions (regression)
 │   └── graphs.py           # all plotting functions
 ├── project.ipynb
 ```
@@ -80,15 +80,8 @@ uv run jupyter notebook project.ipynb
 - Cox Proportional Hazards model, fit on standardized, decorrelated features
 - **Result**: concordance ≈ 0.55–0.56 (train/test), modest but real, better than random, `risk_adjusted_return` and `volume_ratio_20` are significant predictors of timing
 
-### 5. Ranking Model (relative ranking of stocks per day)
-- LightGBM `LambdaRank`, predicting each stock's relative rank (10-grade quantile label) among peers on the same day
-- Baseline: rank by `risk_adjusted_return` directly
-- Evaluated via NDCG and Spearman correlation (per date, averaged); 
-- **Result**: LambdaRank modestly beats the baseline on Spearman (0.021 vs. ~0), a very small impovement
-
 ---
 
 ## Metric Choice
 - Regression: MAE/RMSE on both return and reconstructed price scale, always benchmarked against a naive baseline
 - Survival: concordance index (ranking quality), preferred over relying on Cox's p-values given known overlap between consecutive spells
-- Ranking: NDCD and Spearman correlation, with NGCG prioritized.
